@@ -1,4 +1,5 @@
 import numpy as np
+from pathlib import Path
 import pickle
 import streamlit as st
 from streamlit_option_menu import option_menu
@@ -6,6 +7,8 @@ from datetime import datetime
 from PIL import Image
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import r2_score
+
+BASE_DIR = Path(__file__).resolve().parent
 
 # Streamlit page custom design
 def streamlit_config():
@@ -42,7 +45,7 @@ def style_prediction():
     """, unsafe_allow_html=True)
 
 # Load the model
-with open("G:\\PROJECT\\Singapore-Resale-Flat-Prices-Predicting\\regression_model.pkl", 'rb') as f:
+with open(BASE_DIR / "regression_model.pkl", 'rb') as f:
     model = pickle.load(f)
 
 # Feature names
@@ -89,12 +92,16 @@ def About_page():
         st.write("* **:red[Techniques Used]** : Data Wrangling and Preprocessing, Exploratory Data Analysis (EDA), Model Building and Evaluation, Web Application Development.")
         st.write("* **:red[Algorithm]** : Random Forest Regression.")
 
-    st.image(Image.open(r"G:\\PROJECT\\Singapore-Resale-Flat-Prices-Predicting\\4.png"), width=1000)    
+    st.image(Image.open(BASE_DIR / "4.png"), width=1000)    
 
 # Function to display the flat prediction page
 def Prediction_page():
     input_data = {}
     current_year = datetime.now().year
+    input_data['year'] = st.selectbox(
+    'Year:',
+    options=list(range(2015, 2037))
+)
 
     col1, col2, col3 = st.columns(3)
 
@@ -159,7 +166,7 @@ def Conclusion_page():
         -  Real Estate Professionals: The project serves as a valuable tool for real estate agents and analysts, facilitating market analysis and decision-making processes.
         """)
 
-    st.image(Image.open(r"G:\\PROJECT\\Singapore-Resale-Flat-Prices-Predicting\\1.jpg"), width=700) 
+    st.image(Image.open(BASE_DIR / "1.jpg"), width=700) 
 
 # Configure the Streamlit app layout and style
 streamlit_config()
